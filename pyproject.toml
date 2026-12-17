@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autofix"
+version = "0.1.0"
+description = "AutoFix terminal mode: chat with your own open model about the project you are in"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.40",
+    "textual>=0.80",
+    "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+autofix = "autofix.cli:main"
+
+[tool.setuptools]
+packages = ["autofix"]
